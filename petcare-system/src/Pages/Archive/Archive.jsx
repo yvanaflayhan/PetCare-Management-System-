@@ -4,6 +4,11 @@ import Card from '../../Components/Card/Card';
 import PageLayout from '../../Components/Layout/PageLayout';
 import Btn from '../../Components/Btn/Btn';
 import { createVet } from '../../Services/api';
+import {
+  PawPrint,
+  Stethoscope,
+  CalendarDays,
+} from 'lucide-react';
 
 function getPetEmoji(type) {
   if (!type) return '🐾';
@@ -34,9 +39,33 @@ function getPetEmoji(type) {
 
 // ── 3 TAB SECTIONS ────────────────────────────────────────────────────────────
 const TABS = [
-  { id: 'patients', label: '🐾 Patients' },
-  { id: 'vets', label: '👨‍⚕️ Veterinarians' },
-  { id: 'presence', label: '📅 Staff Presence' },
+  {
+    id: 'patients',
+    label: (
+      <>
+        <PawPrint size={18} />
+        <span>Patients</span>
+      </>
+    ),
+  },
+  {
+    id: 'vets',
+    label: (
+      <>
+        <Stethoscope size={18} />
+        <span>Veterinarians</span>
+      </>
+    ),
+  },
+  {
+    id: 'presence',
+    label: (
+      <>
+        <CalendarDays size={18} />
+        <span>Staff Presence</span>
+      </>
+    ),
+  },
 ];
 
 function Archive({
@@ -254,7 +283,10 @@ function Archive({
           <button
             key={tab.id}
             className={`${styles.tab} ${activeTab === tab.id ? styles.tabActive : ''}`}
-            onClick={() => { setActiveTab(tab.id); setSearch(''); }}
+            onClick={() => {
+              setActiveTab(tab.id);
+              setSearch('');
+            }}
           >
             {tab.label}
           </button>
@@ -279,7 +311,7 @@ function Archive({
           )}
           {Object.keys(groupedPets).sort().map(type => (
             <div key={type} className={styles.group}>
-              <div className={styles.groupTitle}> {getPetEmoji(type)} {type} Section</div>
+              <div className={styles.groupTitle}>{type} Section</div>
               <div className={styles.groupList}>
                 {groupedPets[type].map(pet => {
                   const petRecs = records.filter(r => r.petId === pet.id);
@@ -380,7 +412,7 @@ function Archive({
                       color: v.isPresent ? '#0e6e3a' : '#b91c1c',
                     }}
                   >
-                    {v.isPresent ? '✓ Present' : '✗ Absent'}
+                    {v.isPresent ? 'Present' : 'Absent'}
                   </div>
                 </div>
               </Card>
