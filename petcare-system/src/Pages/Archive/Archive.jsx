@@ -5,14 +5,37 @@ import PageLayout from '../../Components/Layout/PageLayout';
 import Btn from '../../Components/Btn/Btn';
 import { createVet } from '../../Services/api';
 
-const SPECIES_MAP = { Dog:'🐶', Cat:'🐱', Rabbit:'🐰', Bird:'🐦', Hamster:'🐹', Reptile:'🦎', Fish:'🐠' };
+function getPetEmoji(type) {
+  if (!type) return '🐾';
 
-function getTypeEmoji(type) { return SPECIES_MAP[type] || '🐾'; }
+  const t = type.toLowerCase();
+
+  if (t.includes('dog')) return '🐶';
+  if (t.includes('cat')) return '🐱';
+  if (t.includes('rabbit') || t.includes('bunny')) return '🐰';
+  if (t.includes('hamster')) return '🐹';
+  if (t.includes('bird')) return '🐦';
+
+  if (t.includes('cow')) return '🐄';
+  if (t.includes('goat')) return '🐐';
+  if (t.includes('sheep')) return '🐑';
+  if (t.includes('chicken')) return '🐔';
+  if (t.includes('duck')) return '🦆';
+  if (t.includes('horse')) return '🐴';
+  if (t.includes('pig')) return '🐷';
+
+  if (t.includes('turtle')) return '🐢';
+  if (t.includes('snake')) return '🐍';
+  if (t.includes('lizard')) return '🦎';
+  if (t.includes('fish')) return '🐠';
+
+  return '🐾';
+}
 
 // ── 3 TAB SECTIONS ────────────────────────────────────────────────────────────
 const TABS = [
   { id: 'patients', label: '🐾 Patients' },
-  { id: 'vets',     label: '👨‍⚕️ Veterinarians' },
+  { id: 'vets', label: '👨‍⚕️ Veterinarians' },
   { id: 'presence', label: '📅 Staff Presence' },
 ];
 
@@ -22,21 +45,21 @@ function Archive({
   todayAttendance,   // { vetId: bool } from App
   reload
 }) {
-  const [activeTab, setActiveTab]   = useState('patients');
-  const [search, setSearch]         = useState('');
+  const [activeTab, setActiveTab] = useState('patients');
+  const [search, setSearch] = useState('');
   const [selectedPet, setSelectedPet] = useState(null);
   const [selectedVet, setSelectedVet] = useState(null);
-  const [restoring, setRestoring]   = useState(false);
+  const [restoring, setRestoring] = useState(false);
 
   // ── RESTORE ARCHIVED VET ─────────────────────────────────────────────────
   async function handleRestoreVet(vet) {
     setRestoring(true);
     try {
       await createVet({
-        name:           vet.name,
-        role:           vet.role,
+        name: vet.name,
+        role: vet.role,
         specialization: vet.specialization || null,
-        university:     vet.university     || null,
+        university: vet.university || null,
         graduationYear: vet.graduationYear || null,
       });
       // remove from archived list
@@ -87,12 +110,12 @@ function Archive({
 
   // ── PET DETAIL VIEW ──────────────────────────────────────────────────────
   if (selectedPet) {
-    const petRecs     = records.filter(r => r.petId === selectedPet.id);
-    const petAppts    = appointments.filter(a => a.petId === selectedPet.id);
-    const ps          = petStatuses.find(s => s.petId === selectedPet.id);
+    const petRecs = records.filter(r => r.petId === selectedPet.id);
+    const petAppts = appointments.filter(a => a.petId === selectedPet.id);
+    const ps = petStatuses.find(s => s.petId === selectedPet.id);
     const assignedVet = vets.find(v => v.id === ps?.assignedVetId)
-                     || archivedVets.find(v => v.id === ps?.assignedVetId);
-    const emoji       = SPECIES_MAP[selectedPet.petType?.typeName] || '🐾';
+      || archivedVets.find(v => v.id === ps?.assignedVetId);
+    const emoji = getPetEmoji(selectedPet.petType?.typeName) || '🐾';
 
     return (
       <PageLayout title="Patient Archive Record" subtitle={`${selectedPet.name} · Full History`}>
@@ -125,7 +148,7 @@ function Archive({
           <>
             <div className={styles.historyTitle}>📅 Appointments ({petAppts.length})</div>
             {petAppts.map(appt => {
-              const vet  = vets.find(v => v.id === appt.vetId);
+              const vet = vets.find(v => v.id === appt.vetId);
               const date = appt.date ? new Date(appt.date).toLocaleDateString() : '—';
               const time = appt.date ? new Date(appt.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '—';
               return (
@@ -156,7 +179,7 @@ function Archive({
                   <div className={styles.recDiag}>{rec.diagnosis}</div>
                   <div className={styles.recMeta}>{vet?.name || '—'} · {rec.treatment || '—'}</div>
                   {rec.medicine && <div className={styles.recMed}>💊 {rec.medicine}</div>}
-                  {rec.notes    && <div className={styles.recNotes}>📝 {rec.notes}</div>}
+                  {rec.notes && <div className={styles.recNotes}>📝 {rec.notes}</div>}
                 </div>
               </div>
             </Card>
@@ -169,9 +192,9 @@ function Archive({
   // ── VET DETAIL VIEW ───────────────────────────────────────────────────────
   if (selectedVet) {
     const nameParts = (selectedVet.name || '').trim().split(' ');
-    const fName     = nameParts[0] || '';
-    const lName     = nameParts.slice(1).join(' ') || '';
-    const vetAppts  = appointments.filter(a => a.vetId === selectedVet.id);
+    const fName = nameParts[0] || '';
+    const lName = nameParts.slice(1).join(' ') || '';
+    const vetAppts = appointments.filter(a => a.vetId === selectedVet.id);
 
     return (
       <PageLayout title={`Dr. ${fName} ${lName}`} subtitle="Archived Veterinarian Profile">
@@ -187,7 +210,7 @@ function Archive({
               {selectedVet.archivedAt && (
                 <div className={styles.profileMeta}>📦 Archived on: {selectedVet.archivedAt}</div>
               )}
-              <div style={{ marginTop: 8, display:'inline-block', background:'#fee2e2', color:'#b91c1c', fontSize:12, fontWeight:600, padding:'3px 12px', borderRadius:20 }}>
+              <div style={{ marginTop: 8, display: 'inline-block', background: '#fee2e2', color: '#b91c1c', fontSize: 12, fontWeight: 600, padding: '3px 12px', borderRadius: 20 }}>
                 Left the clinic
               </div>
             </div>
@@ -201,7 +224,7 @@ function Archive({
           <>
             <div className={styles.historyTitle}>📅 Past Appointments ({vetAppts.length})</div>
             {vetAppts.map(appt => {
-              const pet  = pets.find(p => p.id === appt.petId);
+              const pet = pets.find(p => p.id === appt.petId);
               const date = appt.date ? new Date(appt.date).toLocaleDateString() : '—';
               return (
                 <Card key={appt.id}>
@@ -256,14 +279,14 @@ function Archive({
           )}
           {Object.keys(groupedPets).sort().map(type => (
             <div key={type} className={styles.group}>
-              <div className={styles.groupTitle}>{getTypeEmoji(type)} {type} Section</div>
+              <div className={styles.groupTitle}> {getPetEmoji(type)} {type} Section</div>
               <div className={styles.groupList}>
                 {groupedPets[type].map(pet => {
-                  const petRecs   = records.filter(r => r.petId === pet.id);
+                  const petRecs = records.filter(r => r.petId === pet.id);
                   const latestRec = petRecs[petRecs.length - 1];
-                  const ps        = petStatuses.find(s => s.petId === pet.id);
-                  const vet       = vets.find(v => v.id === ps?.assignedVetId);
-                  const emoji     = SPECIES_MAP[pet.petType?.typeName] || '🐾';
+                  const ps = petStatuses.find(s => s.petId === pet.id);
+                  const vet = vets.find(v => v.id === ps?.assignedVetId);
+                  const emoji = getPetEmoji(pet.petType?.typeName);
                   return (
                     <Card key={pet.id} onClick={() => setSelectedPet(pet)}>
                       <div className={styles.archiveRow}>
@@ -272,7 +295,7 @@ function Archive({
                           <div className={styles.archiveName}>{pet.name}</div>
                           <div className={styles.archiveMeta}>
                             {pet.owner?.name || '—'}
-                            {vet       && ` · ${vet.name}`}
+                            {vet && ` · ${vet.name}`}
                             {latestRec && ` · Last visit: ${latestRec.examinationDate}`}
                           </div>
                           {latestRec && <div className={styles.archiveDiag}>{latestRec.diagnosis}</div>}
@@ -296,9 +319,9 @@ function Archive({
           )}
           {filteredArchivedVets.map(vet => {
             const nameParts = (vet.name || '').trim().split(' ');
-            const fName     = nameParts[0] || '';
-            const lName     = nameParts.slice(1).join(' ') || '';
-            const initials  = `${fName[0] || ''}${lName[0] || ''}`.toUpperCase();
+            const fName = nameParts[0] || '';
+            const lName = nameParts.slice(1).join(' ') || '';
+            const initials = `${fName[0] || ''}${lName[0] || ''}`.toUpperCase();
             return (
               <Card key={vet.id} onClick={() => setSelectedVet(vet)}>
                 <div className={styles.archiveRow}>
@@ -311,7 +334,7 @@ function Archive({
                     </div>
                     <div className={styles.archiveDiag}>{vet.university || '—'}</div>
                   </div>
-                  <div style={{ background:'#fee2e2', color:'#b91c1c', fontSize:11, fontWeight:600, padding:'3px 10px', borderRadius:20 }}>
+                  <div style={{ background: '#fee2e2', color: '#b91c1c', fontSize: 11, fontWeight: 600, padding: '3px 10px', borderRadius: 20 }}>
                     Left Clinic
                   </div>
                 </div>
@@ -334,9 +357,9 @@ function Archive({
 
           {allVetsForPresence.map(v => {
             const nameParts = (v.name || '').trim().split(' ');
-            const fName     = nameParts[0] || '';
-            const lName     = nameParts.slice(1).join(' ') || '';
-            const initials  = `${fName[0] || ''}${lName[0] || ''}`.toUpperCase();
+            const fName = nameParts[0] || '';
+            const lName = nameParts.slice(1).join(' ') || '';
+            const initials = `${fName[0] || ''}${lName[0] || ''}`.toUpperCase();
             return (
               <Card key={v.id}>
                 <div className={styles.presenceRow}>
@@ -354,7 +377,7 @@ function Archive({
                     className={styles.presenceBadge}
                     style={{
                       background: v.isPresent ? '#d6f5e3' : '#fee2e2',
-                      color:      v.isPresent ? '#0e6e3a' : '#b91c1c',
+                      color: v.isPresent ? '#0e6e3a' : '#b91c1c',
                     }}
                   >
                     {v.isPresent ? '✓ Present' : '✗ Absent'}

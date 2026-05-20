@@ -1,9 +1,6 @@
-/* Veterinarians.module.css */
-
 .grid {
   display: grid;
-  /* Keeps cards matching your exact structural requirements */
-  grid-template-columns: repeat(auto-fit, minmax(360px, 420px));
+  grid-template-columns: repeat(auto-fit, minmax(320px, 420px));
   gap: 24px;
   justify-content: center;
 }
@@ -12,22 +9,23 @@
   text-align: center;
   padding: 60px;
   color: #7a9baa;
+  grid-column: 1 / -1;
 }
 
-/* ── CARD TOP & HEADERS ─────────────────────────────────────────────────── */
+/* ── CARD ── */
 .cardTop {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: flex-start;
-  border-bottom: 1px solid #f1f5f9;
-  padding-bottom: 14px;
-  margin-bottom: 14px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #e9f0f3;
 }
 
 .cardAvatar {
-  width: 50px;
-  height: 50px;
-  border-radius: 12px; /* Switched to a modern squircle profile */
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
   background: #0d2b36;
   color: white;
   display: flex;
@@ -35,225 +33,174 @@
   justify-content: center;
   font-weight: 700;
   font-size: 16px;
-  box-shadow: 0 4px 10px rgba(13, 43, 54, 0.15);
+  flex-shrink: 0;
 }
 
 .cardActions {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   align-items: center;
 }
 
-/* ── ACTIONS & BUTTON SIGNALS ───────────────────────────────────────────── */
-/* Edit button is now distinct and vibrant red */
-.editBtn {
-  height: 32px;
-  padding: 0 12px;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  font-weight: 600;
-  transition: all 0.2s ease;
-  color: #ffffff;
-  background: #ef4444;
-  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.2);
-}
-
-.editBtn:hover {
-  background: #dc2626;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
-}
-
-.archiveBtn {
-  height: 32px;
-  padding: 0 12px;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  font-weight: 500;
-  transition: all 0.2s ease;
-  color: #64748b;
-  background: #ffffff;
-}
-
-.archiveBtn:hover {
-  background: #f8fafc;
-  color: #0d2b36;
-  border-color: #cbd5e1;
-  transform: translateY(-1px);
-}
-
-/* ── TEXT & PRIMARY STAFF INFO ─────────────────────────────────────────── */
 .cardName {
-  font-size: 19px;
-  font-weight: 700;
+  font-size: 20px;
+  font-weight: 800;
   color: #0d2b36;
-  line-height: 1.2;
+  letter-spacing: -0.3px;
+  margin-bottom: 4px;
 }
 
 .cardSpecialty {
-  color: #3ec8e0;
-  margin-top: 3px;
+  color: #31b8d2;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.7px;
+  margin-bottom: 10px;
 }
 
-/* Streamlined meta layout using clean inline dividers instead of long vertical stacked lists */
-.cardMetaSimple {
-  margin-top: 12px;
-  display: flex;
-  flex-wrap: wrap;
+.availabilityPill {
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  color: #64748b;
-  font-size: 13px;
+  width: fit-content;
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
 }
 
-.cardMetaSimple div:not(:last-child)::after {
-  content: "•";
-  margin-left: 8px;
-  color: #cbd5e1;
+.cardMetaSimple {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #5f7480;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.metaItem svg {
+  color: #3ec8e0;
+  flex-shrink: 0;
 }
 
 .cardPatients {
-  margin-top: 14px;
-  background: #f8fafc;
-  border: 1px solid #f1f5f9;
-  padding: 8px 12px;
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: 600;
-  color: #475569;
+  background: #f7fbfc;
+  border: 1px solid #e5eef2;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #46606c;
   display: inline-flex;
   align-items: center;
 }
 
-/* ── DETAIL VIEW ────────────────────────────────────────────────────────── */
+/* ── DETAIL PAGE ── */
 .backButtonWrap {
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .detailWrap {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
 }
 
 .profileHeader {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
   flex-wrap: wrap;
-  border-bottom: 1px solid #f1f5f9;
-  padding-bottom: 20px;
+  margin-bottom: 4px;
 }
 
 .profileAvatar {
-  width: 72px;
-  height: 72px;
-  border-radius: 16px;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
   background: #0d2b36;
   color: white;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 700;
-  box-shadow: 0 6px 16px rgba(13, 43, 54, 0.2);
-}
-
-.profileMain {
-  flex: 1;
+  flex-shrink: 0;
 }
 
 .profileName {
-  font-size: 24px;
-  font-weight: 800;
+  font-size: 26px;
+  font-weight: 700;
   color: #0d2b36;
+  line-height: 1.2;
+  margin-bottom: 6px;
 }
 
 .profileSpecialty {
-  margin-top: 2px;
+  margin-top: 0;
+  margin-bottom: 10px;
   color: #3ec8e0;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 15px;
 }
 
-/* Compact background wrapper tag */
-.availBadge {
-  margin-top: 8px;
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-size: 11px;
+.profileName {
+  font-size: 26px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  color: #0d2b36;
 }
 
-.profileActions {
-  margin-left: auto;
-}
 
 .simpleInfo {
-  margin-top: 20px;
+  margin-top: 24px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 12px;
 }
 
 .simpleInfo div {
-  background: #f8fafc;
-  border: 1px solid #f1f5f9;
-  border-radius: 10px;
-  padding: 12px 14px;
-  color: #1e293b;
-  font-size: 13.5px;
+  background: #f8fbfc;
+  border-radius: 14px;
+  padding: 14px;
+  color: #0d2b36;
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .simpleInfo span {
   display: block;
-  color: #94a3b8;
+  color: #7a9baa;
   font-size: 11px;
-  margin-bottom: 3px;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-/* ── ASSIGNED PATIENTS LIST & SMALL BADGES ───────────────────────── */
-.sectionTitle {
-  font-size: 16px;
-  font-weight: 700;
-  color: #0d2b36;
-  margin-top: 12px;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  margin-bottom: 5px;
+}
+
+.sectionTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0d2b36;
 }
 
 .noPatients {
-  color: #94a3b8;
+  color: #7a9baa;
   font-size: 14px;
-  padding: 20px 0;
 }
 
+/* ── PATIENT ROWS IN DETAIL ── */
 .patientRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 4px 0;
 }
 
 .patientLeft {
@@ -263,69 +210,49 @@
 }
 
 .patientEmoji {
-  font-size: 22px;
-  background: #f1f5f9;
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 10px;
+  font-size: 26px;
 }
 
 .patientName {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   color: #0d2b36;
 }
 
 .patientMeta {
-  font-size: 12px;
-  color: #64748b;
-  margin-top: 1px;
+  font-size: 13px;
+  color: #7a9baa;
+  margin-top: 3px;
 }
 
-/* Clean, compact pill styles instead of broad layout blocks */
 .statusPill {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 10px;
-  border-radius: 6px; 
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.3px;
-  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
-/* ── FORM LAYOUT & MODALS ───────────────────────────────────────────────── */
+/* ── MODAL ── */
 .formGrid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: 14px;
 }
 
 .modalActions {
   display: flex;
   justify-content: flex-end;
   gap: 10px;
-  margin-top: 24px;
-  border-top: 1px solid #f1f5f9;
-  padding-top: 16px;
+  margin-top: 22px;
 }
 
-/* ── RESPONSIVE RESPONSIVENESS BREAKPOINTS ──────────────────────────────── */
-@media (max-width: 900px) {
+@media (max-width: 700px) {
   .formGrid {
     grid-template-columns: 1fr;
   }
-
   .profileHeader {
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
-  }
-
-  .profileActions {
-    margin-left: 0;
   }
 }

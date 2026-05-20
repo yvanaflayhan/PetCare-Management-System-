@@ -5,7 +5,7 @@ import Btn from '../../Components/Btn/Btn';
 import Card from '../../Components/Card/Card';
 import Modal from '../../Components/Modal/Modal';
 import FormField from '../../Components/Form/Formfield';
-import { Pencil, Archive } from 'lucide-react';
+import { Briefcase, Building2, GraduationCap } from 'lucide-react';
 import { createVet, updateVet, deleteVet } from '../../Services/api';
 
 const SPECIALTIES = [
@@ -21,7 +21,32 @@ const EMPTY_FORM = {
   available: true, status: 'Active'
 };
 
-const SPECIES_MAP = { Dog: '🐶', Cat: '🐱', Rabbit: '🐰', Bird: '🐦', Hamster: '🐹', Reptile: '🦎', Fish: '🐠' };
+function getPetEmoji(type) {
+  if (!type) return '🐾';
+
+  const t = type.toLowerCase();
+
+  if (t.includes('dog')) return '🐶';
+  if (t.includes('cat')) return '🐱';
+  if (t.includes('rabbit') || t.includes('bunny')) return '🐰';
+  if (t.includes('hamster')) return '🐹';
+  if (t.includes('bird')) return '🐦';
+
+  if (t.includes('cow')) return '🐄';
+  if (t.includes('goat')) return '🐐';
+  if (t.includes('sheep')) return '🐑';
+  if (t.includes('chicken')) return '🐔';
+  if (t.includes('duck')) return '🦆';
+  if (t.includes('horse')) return '🐴';
+  if (t.includes('pig')) return '🐷';
+
+  if (t.includes('turtle')) return '🐢';
+  if (t.includes('snake')) return '🐍';
+  if (t.includes('lizard')) return '🦎';
+  if (t.includes('fish')) return '🐠';
+
+  return '🐾';
+}
 
 function getInitials(f, l) {
   return `${f?.[0] || ''}${l?.[0] || ''}`.toUpperCase();
@@ -29,7 +54,7 @@ function getInitials(f, l) {
 
 function Veterinarians({
   pets, vets, setVets, petStatuses,
-  todayAttendance,           // { vetId: true/false } from App
+  todayAttendance,
   archivedVets, setArchivedVets,
   reload
 }) {
@@ -73,7 +98,6 @@ function Veterinarians({
         specialization: form.specialty || null,
         university: form.university || null,
         graduationYear: form.graduationYear ? parseInt(form.graduationYear) : null,
-
         vetDetails: {
           phone: form.phone || null,
           email: form.email || null,
@@ -95,12 +119,13 @@ function Veterinarians({
     }
   }
 
-  // Archive = remove from active list, keep in archivedVets for Archive page
   async function handleArchive(vet) {
     try {
       await deleteVet(vet.id);
-      // add to archived list so Archive page can show it
-      setArchivedVets(prev => [...prev, { ...vet, archivedAt: new Date().toISOString().split('T')[0] }]);
+      setArchivedVets(prev => [
+        ...prev,
+        { ...vet, archivedAt: new Date().toISOString().split('T')[0] }
+      ]);
       await reload();
       if (selected?.id === vet.id) setSelected(null);
     } catch (err) {
@@ -115,7 +140,6 @@ function Veterinarians({
       .filter(Boolean);
   }
 
-  // availability comes from todayAttendance (from Dashboard), not backend field
   function isPresent(vetId) {
     return !!todayAttendance[vetId];
   }
@@ -140,29 +164,30 @@ function Veterinarians({
         <div className={styles.detailWrap}>
           <Card>
             <div className={styles.profileHeader}>
-              <div className={styles.profileAvatar}>{getInitials(firstName, lastName)}</div>
+              <div className={styles.profileAvatar}>
+                {getInitials(firstName, lastName)}
+              </div>
               <div className={styles.profileMain}>
                 <div className={styles.profileName}>Dr. {firstName} {lastName}</div>
                 <div className={styles.profileSpecialty}>{selected.specialization || '—'}</div>
-                {/* availability = today's attendance */}
                 <div
-                  className={styles.availBadge}
+                  className={styles.availabilityPill}
                   style={{
                     background: present ? '#d6f5e3' : '#fee2e2',
                     color: present ? '#0e6e3a' : '#b91c1c',
                   }}
                 >
-                  {present ? '✅ Available (Present Today)' : '❌ Unavailable (Absent Today)'}
+                  {present ? 'Available' : 'Unavailable'}
                 </div>
               </div>
             </div>
 
             <div className={styles.simpleInfo}>
-              <div><span>Role:</span>{selected.role}</div>
-              <div><span>University:</span>{selected.university || '—'}</div>
-              <div><span>Graduation:</span>{selected.graduationYear || '—'}</div>
-              <div><span>Phone:</span>{selected.vetDetails?.phone || '—'}</div>
-              <div><span>Email:</span>{selected.vetDetails?.email || '—'}</div>
+              <div><span>Role</span>{selected.role}</div>
+              <div><span>University</span>{selected.university || '—'}</div>
+              <div><span>Graduation</span>{selected.graduationYear || '—'}</div>
+              <div><span>Phone</span>{selected.vetDetails?.phone || selected.phone || '—'}</div>
+              <div><span>Email</span>{selected.vetDetails?.email || selected.email || '—'}</div>
             </div>
           </Card>
 
@@ -181,7 +206,7 @@ function Veterinarians({
                 <div className={styles.patientRow}>
                   <div className={styles.patientLeft}>
                     <span className={styles.patientEmoji}>
-                      {SPECIES_MAP[pet.petType?.typeName] || '🐾'}
+                      {getPetEmoji(pet.petType?.typeName)}
                     </span>
                     <div>
                       <div className={styles.patientName}>{pet.name}</div>
@@ -223,35 +248,52 @@ function Veterinarians({
 
           return (
             <Card key={vet.id} onClick={() => setSelected(vet)}>
+
               <div className={styles.cardTop}>
                 <div className={styles.cardAvatar}>{getInitials(fName, lName)}</div>
-                <div className={styles.cardActions} onClick={e => e.stopPropagation()}>
-                  <Btn onClick={() => openEdit(vet)}>Edit</Btn>
+
+                {/* stopPropagation so clicking buttons doesn't open detail */}
+                <div
+                  className={styles.cardActions}
+                  onClick={e => e.stopPropagation()}
+                >
+                  <Btn variant="edit" onClick={() => openEdit(vet)}>Edit</Btn>
                   <Btn variant="secondary" onClick={() => handleArchive(vet)}>Archive</Btn>
                 </div>
               </div>
+
               <div className={styles.cardName}>Dr. {fName} {lName}</div>
               <div className={styles.cardSpecialty}>{vet.specialization || 'General'}</div>
-              {/* availability badge on card */}
+
               <div
+                className={styles.availabilityPill}
                 style={{
-                  display: 'inline-block',
-                  fontSize: 11, fontWeight: 600,
-                  padding: '2px 10px', borderRadius: 20, marginBottom: 8,
                   background: present ? '#d6f5e3' : '#fee2e2',
                   color: present ? '#0e6e3a' : '#b91c1c',
                 }}
               >
                 {present ? 'Available' : 'Unavailable'}
               </div>
+
               <div className={styles.cardMetaSimple}>
-                <div>{vet.role}</div>
-                <div>{vet.university || '—'}</div>
-                <div>{vet.graduationYear || '—'}</div>
+                <div className={styles.metaItem}>
+                  <Briefcase size={15} />
+                  <span>{vet.role}</span>
+                </div>
+                <div className={styles.metaItem}>
+                  <Building2 size={15} />
+                  <span>{vet.university || 'No university'}</span>
+                </div>
+                <div className={styles.metaItem}>
+                  <GraduationCap size={15} />
+                  <span>{vet.graduationYear || '—'}</span>
+                </div>
               </div>
+
               <div className={styles.cardPatients}>
                 {count} patient{count !== 1 ? 's' : ''}
               </div>
+
             </Card>
           );
         })}
@@ -260,16 +302,24 @@ function Veterinarians({
       {/* MODAL */}
       {showModal && (
         <Modal
-          title={editVet ? '✏️ Edit Member' : '➕ Add Member'}
+          title={editVet ? ' Edit Member' : 'Add Member'}
           onClose={() => setShowModal(false)}
         >
           <form onSubmit={handleSubmit}>
             <div className={styles.formGrid}>
               <FormField label="First Name *">
-                <input value={form.firstName} onChange={e => handleChange('firstName', e.target.value)} />
+                <input
+                  value={form.firstName}
+                  onChange={e => handleChange('firstName', e.target.value)}
+                  placeholder="e.g. Sara"
+                />
               </FormField>
               <FormField label="Last Name *">
-                <input value={form.lastName} onChange={e => handleChange('lastName', e.target.value)} />
+                <input
+                  value={form.lastName}
+                  onChange={e => handleChange('lastName', e.target.value)}
+                  placeholder="e.g. Johnson"
+                />
               </FormField>
               <FormField label="Role">
                 <select value={form.role} onChange={e => handleChange('role', e.target.value)}>
@@ -282,21 +332,39 @@ function Veterinarians({
                 </select>
               </FormField>
               <FormField label="University">
-                <input value={form.university} onChange={e => handleChange('university', e.target.value)} placeholder="e.g. AUB" />
+                <input
+                  value={form.university}
+                  onChange={e => handleChange('university', e.target.value)}
+                  placeholder="e.g. AUB"
+                />
               </FormField>
               <FormField label="Graduation Year">
-                <input value={form.graduationYear} onChange={e => handleChange('graduationYear', e.target.value)} placeholder="e.g. 2015" />
+                <input
+                  value={form.graduationYear}
+                  onChange={e => handleChange('graduationYear', e.target.value)}
+                  placeholder="e.g. 2015"
+                />
               </FormField>
               <FormField label="Phone">
-                <input value={form.phone} onChange={e => handleChange('phone', e.target.value)} placeholder="+961 70 111 222" />
+                <input
+                  value={form.phone}
+                  onChange={e => handleChange('phone', e.target.value)}
+                  placeholder="+961 70 111 222"
+                />
               </FormField>
               <FormField label="Email">
-                <input value={form.email} onChange={e => handleChange('email', e.target.value)} placeholder="example@email.com" />
+                <input
+                  value={form.email}
+                  onChange={e => handleChange('email', e.target.value)}
+                  placeholder="example@email.com"
+                />
               </FormField>
             </div>
             <div className={styles.modalActions}>
               <Btn variant="secondary" onClick={() => setShowModal(false)}>Cancel</Btn>
-              <Btn type="submit" disabled={saving}>{saving ? 'Saving...' : 'Save'}</Btn>
+              <Btn type="submit" disabled={saving}>
+                {saving ? 'Saving...' : 'Save'}
+              </Btn>
             </div>
           </form>
         </Modal>

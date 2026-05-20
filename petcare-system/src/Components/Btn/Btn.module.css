@@ -2,22 +2,31 @@
   height: 40px;
   padding: 0 20px;
   border-radius: 10px;
-  background: transparent;
+  background: #0d2b36;
+  color: #ffffff;
   border: none;
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
-  transition: 0.2s;
+  font-family: 'DM Sans', sans-serif;
+  transition: background 0.2s, transform 0.15s, opacity 0.2s;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
 }
 
 .btn:hover {
-  background: #37707b;
+  background: #1a4a5e;
 }
 
 .btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+/* ── VARIANTS ── */
 
 .secondary {
   background: transparent;
@@ -27,11 +36,13 @@
 
 .secondary:hover {
   background: #f4f8fa;
+  color: #0d2b36;
 }
 
 .danger {
   background: #fee2e2;
   color: #b91c1c;
+  border: none;
 }
 
 .danger:hover {
@@ -39,11 +50,11 @@
 }
 
 .edit {
-  background: #eef7fb;
-  color: #0d6eaa;
-  border: 1px solid #d6eef6;
+  background: #e95151;
+  color: #ffffff;
+  border: none;
 }
 
 .edit:hover {
-  background: #e3f4fb;
+  background: #dc2626;
 }

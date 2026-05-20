@@ -210,7 +210,7 @@ function Patients({ pets, vets, petTypes, petStatuses, reload }) {
     <PageLayout
       title="Patients"
       subtitle="Manage all active patients at the clinic"
-      action={<Btn onClick={openAdd}>+ Add Patient</Btn>}
+      action={<Btn className={styles.addPatientBtn} onClick={openAdd}>+ Add Patient</Btn>}
     >
 
       {/* TOOLBAR */}
