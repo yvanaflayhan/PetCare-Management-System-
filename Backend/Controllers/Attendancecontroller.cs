@@ -24,7 +24,7 @@ namespace Backend.Controllers
 
             var records = await _db.Attendances
                 .Include(a => a.Veterinarian)
-                .Where(a => a.AttendanceDate == today)
+                .Where(a => a.AttendanceDate.Date == today.Date)
                 .ToListAsync();
 
             return Ok(records);
@@ -45,9 +45,9 @@ namespace Backend.Controllers
                 .GroupBy(a => a.Veterinarian!.Name)
                 .Select(g => new
                 {
-                    VetName     = g.Key,
+                    VetName = g.Key,
                     DaysPresent = g.Count(a => a.IsPresent),
-                    DaysAbsent  = g.Count(a => !a.IsPresent)
+                    DaysAbsent = g.Count(a => !a.IsPresent)
                 })
                 .ToList();
 
@@ -63,8 +63,13 @@ namespace Backend.Controllers
 
             foreach (var entry in entries)
             {
+                var start = DateTime.Today;
+                var end = start.AddDays(1);
                 var existing = await _db.Attendances
-                    .FirstOrDefaultAsync(a => a.VetId == entry.VetId && a.AttendanceDate == today);
+                    .FirstOrDefaultAsync(a =>
+        a.VetId == entry.VetId &&
+        a.AttendanceDate >= start &&
+        a.AttendanceDate < end);
 
                 if (existing != null)
                 {
@@ -74,9 +79,9 @@ namespace Backend.Controllers
                 {
                     _db.Attendances.Add(new Attendance
                     {
-                        VetId          = entry.VetId,
+                        VetId = entry.VetId,
                         AttendanceDate = today,
-                        IsPresent      = entry.IsPresent
+                        IsPresent = entry.IsPresent
                     });
                 }
             }
@@ -88,7 +93,7 @@ namespace Backend.Controllers
 
     public class AttendanceEntry
     {
-        public int  VetId     { get; set; }
+        public int VetId { get; set; }
         public bool IsPresent { get; set; }
     }
 }

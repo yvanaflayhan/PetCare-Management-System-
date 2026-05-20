@@ -37,15 +37,15 @@ namespace Backend.Controllers
             if (status == null)
             {
                 // create it if it doesn't exist yet
-                updated.PetId     = petId;
+                updated.PetId = petId;
                 updated.UpdatedAt = DateTime.Now;
                 _db.PetStatuses.Add(updated);
             }
             else
             {
-                status.Status        = updated.Status;
+                status.Status = updated.Status;
                 status.AssignedVetId = updated.AssignedVetId;
-                status.UpdatedAt     = DateTime.Now;
+                status.UpdatedAt = DateTime.Now;
             }
 
             await _db.SaveChangesAsync();
