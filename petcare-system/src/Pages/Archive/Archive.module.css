@@ -337,3 +337,40 @@
   justify-content: center;
   gap: 8px;
 }
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.metaRow svg {
+  color: #31b8d2;
+  flex-shrink: 0;
+}
+
+.archiveMetaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.metaBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #f4f9fb;
+  border: 1px solid #e3edf1;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #46606c;
+}
+
+.metaBadge svg {
+  color: #31b8d2;
+  flex-shrink: 0;
+}

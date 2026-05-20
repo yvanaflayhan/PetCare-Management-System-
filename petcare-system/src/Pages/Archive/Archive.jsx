@@ -8,6 +8,8 @@ import {
   PawPrint,
   Stethoscope,
   CalendarDays,
+  Briefcase,
+  GraduationCap,
 } from 'lucide-react';
 
 function getPetEmoji(type) {
@@ -247,9 +249,14 @@ function Archive({
             <div style={{ flex: 1 }}>
               <div className={styles.profileName}>Dr. {fName} {lName}</div>
               <div className={styles.profileMeta}>{selectedVet.role} · {selectedVet.specialization || 'General'}</div>
-              <div className={styles.profileMeta}>🎓 {selectedVet.university || '—'} · {selectedVet.graduationYear || '—'}</div>
+              <div className={styles.profileMeta}> {selectedVet.university || '—'} · {selectedVet.graduationYear || '—'}</div>
               {selectedVet.archivedAt && (
-                <div className={styles.profileMeta}> Archived on: {selectedVet.archivedAt}</div>
+                <div className={styles.profileMeta}>
+                  Archived on:{' '}
+                  {selectedVet.archivedAt
+                    ? new Date(selectedVet.archivedAt).toLocaleDateString()
+                    : '—'}
+                </div>
               )}
               <div style={{ marginTop: 8, display: 'inline-block', background: '#fee2e2', color: '#b91c1c', fontSize: 12, fontWeight: 600, padding: '3px 12px', borderRadius: 20 }}>
                 Left the clinic
@@ -340,7 +347,9 @@ function Archive({
                           <div className={styles.archiveMeta}>
                             {pet.owner?.name || '—'}
                             {vet && ` · ${vet.name}`}
-                            {latestRec && ` · Last visit: ${latestRec.examinationDate}`}
+                            {latestRec &&
+                              ` · Last visit: ${new Date(latestRec.examinationDate).toLocaleDateString()}`
+                            }
                           </div>
                           {latestRec && <div className={styles.archiveDiag}>{latestRec.diagnosis}</div>}
                         </div>
@@ -373,8 +382,14 @@ function Archive({
                   <div className={styles.archiveInfo}>
                     <div className={styles.archiveName}>Dr. {fName} {lName}</div>
                     <div className={styles.archiveMeta}>
-                      {vet.role} · {vet.specialization || 'General'}
-                      {vet.archivedAt && ` · Left: ${vet.archivedAt}`}
+                      {vet.role} · {vet.specialization || 'General'} · {vet.university || '—'}
+                      {vet.archivedAt &&
+                        ` · Left: ${new Date(vet.archivedAt).toLocaleDateString()}`
+                      }
+                    </div>
+
+                    <div className={styles.archiveDiag}>
+                      {vet.university || '—'}
                     </div>
                     <div className={styles.archiveDiag}>{vet.university || '—'}</div>
                   </div>
