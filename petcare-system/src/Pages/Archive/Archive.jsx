@@ -148,7 +148,11 @@ function Archive({
 
     return (
       <PageLayout title="Patient Archive Record" subtitle={`${selectedPet.name} · Full History`}>
-        <button className={styles.backBtn} onClick={() => setSelectedPet(null)}>← Back</button>
+        <div className={styles.backButtonWrap}>
+          <Btn variant="secondary" onClick={() => setSelectedPet(null)}>
+            ← Back
+          </Btn>
+        </div>
 
         {/* INFO CARD */}
         <Card>
@@ -175,7 +179,7 @@ function Archive({
         {/* APPOINTMENTS */}
         {petAppts.length > 0 && (
           <>
-            <div className={styles.historyTitle}>📅 Appointments ({petAppts.length})</div>
+            <div className={styles.historyTitle}>Appointments ({petAppts.length})</div>
             {petAppts.map(appt => {
               const vet = vets.find(v => v.id === appt.vetId);
               const date = appt.date ? new Date(appt.date).toLocaleDateString() : '—';
@@ -196,14 +200,18 @@ function Archive({
         )}
 
         {/* MEDICAL RECORDS */}
-        <div className={styles.historyTitle}>🩺 Medical History ({petRecs.length})</div>
+        <div className={styles.historyTitle}> Medical History ({petRecs.length})</div>
         {petRecs.length === 0 && <div className={styles.noRec}>No medical records found</div>}
         {petRecs.map(rec => {
           const vet = vets.find(v => v.id === rec.vetId);
           return (
             <Card key={rec.id}>
               <div className={styles.recRow}>
-                <div className={styles.recDate}>{rec.examinationDate}</div>
+                <div className={styles.recDate}>
+                  {rec.examinationDate
+                    ? new Date(rec.examinationDate).toLocaleDateString()
+                    : '—'}
+                </div>
                 <div className={styles.recBody}>
                   <div className={styles.recDiag}>{rec.diagnosis}</div>
                   <div className={styles.recMeta}>{vet?.name || '—'} · {rec.treatment || '—'}</div>
@@ -227,7 +235,11 @@ function Archive({
 
     return (
       <PageLayout title={`Dr. ${fName} ${lName}`} subtitle="Archived Veterinarian Profile">
-        <button className={styles.backBtn} onClick={() => setSelectedVet(null)}>← Back</button>
+        <div className={styles.backButtonWrap}>
+          <Btn variant="secondary" onClick={() => setSelectedVet(null)}>
+            ← Back
+          </Btn>
+        </div>
 
         <Card>
           <div className={styles.profileHeader}>
@@ -237,7 +249,7 @@ function Archive({
               <div className={styles.profileMeta}>{selectedVet.role} · {selectedVet.specialization || 'General'}</div>
               <div className={styles.profileMeta}>🎓 {selectedVet.university || '—'} · {selectedVet.graduationYear || '—'}</div>
               {selectedVet.archivedAt && (
-                <div className={styles.profileMeta}>📦 Archived on: {selectedVet.archivedAt}</div>
+                <div className={styles.profileMeta}> Archived on: {selectedVet.archivedAt}</div>
               )}
               <div style={{ marginTop: 8, display: 'inline-block', background: '#fee2e2', color: '#b91c1c', fontSize: 12, fontWeight: 600, padding: '3px 12px', borderRadius: 20 }}>
                 Left the clinic
@@ -251,7 +263,7 @@ function Archive({
 
         {vetAppts.length > 0 && (
           <>
-            <div className={styles.historyTitle}>📅 Past Appointments ({vetAppts.length})</div>
+            <div className={styles.historyTitle}> Past Appointments ({vetAppts.length})</div>
             {vetAppts.map(appt => {
               const pet = pets.find(p => p.id === appt.petId);
               const date = appt.date ? new Date(appt.date).toLocaleDateString() : '—';

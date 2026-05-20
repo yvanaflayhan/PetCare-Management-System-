@@ -159,24 +159,8 @@
 }
 
 /* ── BACK BUTTON ── */
-.backBtn {
-  background: none;
-  border: none;
-  color: #3ec8e0;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
-  padding: 0;
-  margin-bottom: 24px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  transition: color 0.2s;
-}
-
-.backBtn:hover {
-  color: #0d2b36;
+.backButtonWrap {
+  margin-bottom: 20px;
 }
 
 /* ── DETAIL: PROFILE HEADER ── */
@@ -346,6 +330,7 @@
   border-radius: 20px;
   white-space: nowrap;
 }
+
 .tab {
   display: flex;
   align-items: center;
