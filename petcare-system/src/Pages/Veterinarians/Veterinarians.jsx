@@ -9,8 +9,8 @@ import { Briefcase, Building2, GraduationCap } from 'lucide-react';
 import { createVet, updateVet, deleteVet } from '../../Services/api';
 
 const SPECIALTIES = [
-  'General Practice', 'Surgery', 'Dermatology', 'Cardiology',
-  'Dentistry', 'Nutrition', 'Behavior & Training', 'Emergency Care', 'Exotic Animals'
+  'General Practice', 'Surgery', 'Cardiology',
+  'Dentistry', 'Behavior & Training'
 ];
 const ROLES = ['Veterinarian', 'Trainer', 'Intern', 'Technician'];
 

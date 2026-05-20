@@ -249,7 +249,7 @@ function Archive({
             <div style={{ flex: 1 }}>
               <div className={styles.profileName}>Dr. {fName} {lName}</div>
               <div className={styles.profileMeta}>{selectedVet.role} · {selectedVet.specialization || 'General'}</div>
-              <div className={styles.profileMeta}> {selectedVet.university || '—'} · {selectedVet.graduationYear || '—'}</div>
+              <div className={styles.profileMeta}>🎓 {selectedVet.university || '—'} · {selectedVet.graduationYear || '—'}</div>
               {selectedVet.archivedAt && (
                 <div className={styles.profileMeta}>
                   Archived on:{' '}
@@ -382,14 +382,14 @@ function Archive({
                   <div className={styles.archiveInfo}>
                     <div className={styles.archiveName}>Dr. {fName} {lName}</div>
                     <div className={styles.archiveMeta}>
-                      {vet.role} · {vet.specialization || 'General'} · {vet.university || '—'}
+                      {vet.role} · {vet.specialization || 'General'}
                       {vet.archivedAt &&
                         ` · Left: ${new Date(vet.archivedAt).toLocaleDateString()}`
                       }
                     </div>
 
                     <div className={styles.archiveDiag}>
-                      {vet.university || '—'}
+                      University: {vet.university || '—'}
                     </div>
                     <div className={styles.archiveDiag}>{vet.university || '—'}</div>
                   </div>
