@@ -39,10 +39,15 @@ function getPetEmoji(type) {
 }
 
 function getInitials(name) {
-  const parts = name.trim().split(' ');
+  if (!name || typeof name !== 'string') return '??';
+
+  const parts = name.trim().split(' ').filter(Boolean);
+
+  if (parts.length === 0) return '??';
+
   return parts.length >= 2
     ? `${parts[0][0]}${parts[1][0]}`.toUpperCase()
-    : name.slice(0, 2).toUpperCase();
+    : parts[0].slice(0, 2).toUpperCase();
 }
 
 function getTodayLabel() {
@@ -117,7 +122,7 @@ function AttendanceModal({ vets, attendance, onSave, onClose }) {
                     color: local[v.id] ? '#fff' : '#7a9baa',
                   }}
                 >
-                  {getInitials(v.name)}
+                  {getInitials(v?.name || '')}
                 </div>
                 <div className={styles.vetAttInfo}>
                   <div className={styles.vetAttName}>{v.name}</div>
@@ -162,11 +167,15 @@ function Dashboard({
     onAttendanceSaved(log);
   }
 
-  const presentToday = vets.filter(v => todayAttendance[v.id]).length;
+  const presentToday = vets.filter(v => todayAttendance?.[v.id]).length;
 
-  const petsWithStatus = pets.map(pet => {
-    const ps = petStatuses.find(s => s.petId === pet.id);
-    return { ...pet, currentStatus: ps?.status || 'Waiting', assignedVetId: ps?.assignedVetId };
+  const petsWithStatus = (pets || []).map(pet => {
+    const ps = petStatuses?.find(s => s.petId === pet.id);
+    return {
+      ...pet,
+      currentStatus: ps?.status || 'Waiting',
+      assignedVetId: ps?.assignedVetId || null,
+    };
   });
 
   const totalPets = petsWithStatus.filter(p => p.currentStatus !== 'Archived').length;
@@ -276,7 +285,7 @@ function Dashboard({
             </div>
 
             {vets.map(v => {
-              const present = !!todayAttendance[v.id];
+              const present = !!todayAttendance?.[v.id];
               return (
                 <div key={v.id} className={styles.staffRow}>
                   <div
@@ -316,7 +325,7 @@ function Dashboard({
                   <div key={pet.id} className={styles.patientRow}>
                     <div className={styles.patientInfo}>
                       <div className={styles.patientName}>
-                        {getPetEmoji(pet?.petType?.typeName)} {pet.name}
+                        {getPetEmoji(pet?.petType?.typeName || '')} {pet.name}
                       </div>
                       <div className={styles.patientMeta}>
                         {pet.owner?.name || '—'}{vet ? ` · ${vet.name}` : ''}

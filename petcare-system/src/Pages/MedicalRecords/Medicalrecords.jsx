@@ -189,7 +189,7 @@ function MedicalRecords({ records, pets, vets, reload }) {
     >
       <div className={styles.list}>
         {records.length === 0 && (
-          <div className={styles.empty}>No records yet 🩺</div>
+          <div className={styles.empty}> No records yet. </div>
         )}
 
         {records.map(rec => {

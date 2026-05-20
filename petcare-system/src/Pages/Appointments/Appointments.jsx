@@ -19,14 +19,14 @@ const EMPTY_FORM = {
 
 function Appointments({ appointments, pets, vets, reload }) {
   const [showModal, setShowModal] = useState(false);
-  const [editAppt, setEditAppt]   = useState(null);
-  const [form, setForm]           = useState(EMPTY_FORM);
-  const [saving, setSaving]       = useState(false);
+  const [editAppt, setEditAppt] = useState(null);
+  const [form, setForm] = useState(EMPTY_FORM);
+  const [saving, setSaving] = useState(false);
 
   function openAdd() { setForm(EMPTY_FORM); setEditAppt(null); setShowModal(true); }
 
   function openEdit(appt) {
-    const d    = appt.date ? new Date(appt.date) : new Date();
+    const d = appt.date ? new Date(appt.date) : new Date();
     const date = d.toISOString().split('T')[0];
     const time = d.toTimeString().slice(0, 5);
     setForm({
@@ -48,9 +48,9 @@ function Appointments({ appointments, pets, vets, reload }) {
     setSaving(true);
     try {
       const data = {
-        petId:  parseInt(form.petId),
-        vetId:  parseInt(form.vetId),
-        date:   `${form.date}T${form.time}:00`,
+        petId: parseInt(form.petId),
+        vetId: parseInt(form.vetId),
+        date: `${form.date}T${form.time}:00`,
         reason: form.notes || null,
         status: 'Scheduled',
       };
@@ -92,12 +92,37 @@ function Appointments({ appointments, pets, vets, reload }) {
     return new Date(dateStr).toISOString().split('T')[0];
   }
 
-  const SPECIES_MAP = { Dog:'🐶', Cat:'🐱', Rabbit:'🐰', Bird:'🐦', Hamster:'🐹', Reptile:'🦎', Fish:'🐠' };
+  function getPetEmoji(type) {
+    if (!type) return '🐾';
+
+    const t = type.toLowerCase();
+
+    if (t.includes('dog')) return '🐶';
+    if (t.includes('cat')) return '🐱';
+    if (t.includes('rabbit') || t.includes('bunny')) return '🐰';
+    if (t.includes('hamster')) return '🐹';
+    if (t.includes('bird') || t.includes('parrot')) return '🐦';
+
+    if (t.includes('cow')) return '🐄';
+    if (t.includes('goat')) return '🐐';
+    if (t.includes('sheep')) return '🐑';
+    if (t.includes('chicken')) return '🐔';
+    if (t.includes('duck')) return '🦆';
+    if (t.includes('horse')) return '🐴';
+    if (t.includes('pig')) return '🐷';
+
+    if (t.includes('turtle')) return '🐢';
+    if (t.includes('snake')) return '🐍';
+    if (t.includes('lizard')) return '🦎';
+    if (t.includes('fish')) return '🐠';
+
+    return '🐾';
+  }
 
   function renderRow(appt) {
-    const pet    = pets.find(p => p.id === appt.petId);
-    const vet    = vets.find(v => v.id === appt.vetId);
-    const emoji  = SPECIES_MAP[pet?.petType?.typeName] || '🐾';
+    const pet = pets.find(p => p.id === appt.petId);
+    const vet = vets.find(v => v.id === appt.vetId);
+    const emoji = getPetEmoji(pet?.petType?.typeName);
     const vetName = vet ? `Dr. ${vet.name}` : '—';
     return (
       <tr key={appt.id}>
@@ -185,7 +210,7 @@ function Appointments({ appointments, pets, vets, reload }) {
                   <option value="">Select patient</option>
                   {pets.map(p => (
                     <option key={p.id} value={p.id}>
-                      {SPECIES_MAP[p.petType?.typeName] || '🐾'} {p.name}
+                      const emoji = getPetEmoji(pet?.petType?.typeName);
                     </option>
                   ))}
                 </select>

@@ -298,7 +298,7 @@ function Patients({ pets, vets, petTypes, petStatuses, reload }) {
       {/* MODAL */}
       {showModal && (
         <Modal
-          title={editPet ? '✏️ Edit Patient' : '🐾 Add Patient'}
+          title={editPet ? 'Edit Patient' : ' Add Patient'}
           onClose={() => setShowModal(false)}
         >
           <form onSubmit={handleSubmit}>
